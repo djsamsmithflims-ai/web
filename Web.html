@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smith Flims - Watch & Download Agasobanuye Movies</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #050505;
+            --bg-panel: #111827;
+            --accent-blue: #2563EB;
+            --accent-hover: #1D4ED8;
+            --text-white: #F9FAFB;
+            --text-gray: #9CA3AF;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-white); line-height: 1.6; }
+        a { text-decoration: none; color: var(--accent-blue); transition: color 0.3s; }
+        a:hover { color: var(--text-white); }
+        header { background-color: var(--bg-panel); padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; border-bottom: 2px solid var(--accent-blue); }
+        .logo { font-size: 1.8rem; font-weight: bold; color: var(--text-white); }
+        .logo span { color: var(--accent-blue); }
+        nav ul { list-style: none; display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center; }
+        nav a { color: var(--text-white); font-weight: 500; }
+        nav a:hover { color: var(--accent-blue); }
+        
+        /* Dropdown CSS added for the new menu items */
+        .dropdown { position: relative; display: inline-block; }
+        .dropdown-content { display: none; position: absolute; background-color: var(--bg-panel); min-width: 180px; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.5); z-index: 10; border-radius: 8px; border: 1px solid var(--accent-blue); top: 100%; left: 0; overflow: hidden; }
+        .dropdown-content a { color: var(--text-white); padding: 10px 16px; text-decoration: none; display: block; font-weight: normal; font-size: 0.9rem; border-bottom: 1px solid #1f2937; }
+        .dropdown-content a:last-child { border-bottom: none; }
+        .dropdown-content a:hover { background-color: var(--bg-dark); color: var(--accent-blue); }
+        .dropdown:hover .dropdown-content { display: block; }
+        
+        .search-container { padding: 2rem 5%; text-align: center; background: linear-gradient(to bottom, var(--bg-panel), var(--bg-dark)); }
+        .search-box { display: flex; max-width: 600px; margin: 0 auto; border-radius: 25px; overflow: hidden; border: 1px solid var(--accent-blue); }
+        .search-box input { flex: 1; padding: 10px 20px; border: none; background-color: #1f2937; color: white; outline: none; }
+        .search-box button { padding: 10px 20px; background-color: var(--accent-blue); border: none; color: white; cursor: pointer; font-weight: bold; }
+        .search-box button:hover { background-color: var(--accent-hover); }
+        .vj-tags { margin-top: 15px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        .vj-tags span { background-color: #1f2937; padding: 5px 12px; border-radius: 15px; font-size: 0.85rem; color: var(--text-gray); }
+        main { padding: 2rem 5%; }
+        .section-title { margin-top: 2rem; margin-bottom: 1.5rem; border-left: 4px solid var(--accent-blue); padding-left: 10px; }
+        
+        /* NEW FLEXBOX CSS FOR POSTER CONTAINERS */
+        .poster-container { 
+            display: flex; 
+            flex-direction: row; 
+            gap: 1.5rem; 
+            overflow-x: auto; /* Allows scrolling horizontally */
+            padding-bottom: 15px; /* Gives room for the scrollbar */
+            min-height: 250px; /* Ensures empty containers still take up space */
+        }
+        
+        /* Custom scrollbar styling for the poster container */
+        .poster-container::-webkit-scrollbar {
+            height: 8px;
+        }
+        .poster-container::-webkit-scrollbar-thumb {
+            background-color: #374151;
+            border-radius: 4px;
+        }
+        .poster-container::-webkit-scrollbar-thumb:hover {
+            background-color: var(--accent-blue);
+        }
+
+        .card { 
+            background-color: var(--bg-panel); 
+            border-radius: 8px; 
+            overflow: hidden; 
+            position: relative; 
+            transition: transform 0.2s; 
+            display: flex; 
+            flex-direction: column; 
+            flex: 0 0 auto; /* Prevents cards from shrinking */
+            width: 160px; /* Fixed width for the cards */
+        }
+        
+        .card:hover { transform: scale(1.05); }
+        .poster { width: 100%; height: 240px; object-fit: cover; background-color: #374151; }
+        .card-content { padding: 10px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .card-title { font-size: 0.9rem; font-weight: bold; margin-bottom: 5px; }
+        .card-meta { font-size: 0.75rem; color: var(--text-gray); margin-bottom: 10px; }
+        .card-actions { display: flex; justify-content: space-between; border-top: 1px solid #374151; padding-top: 10px; }
+        .card-actions button { background: none; border: none; color: var(--text-white); cursor: pointer; font-size: 1rem; transition: color 0.3s; }
+        .card-actions button:hover { color: var(--accent-blue); }
+        footer { background-color: var(--bg-panel); padding: 2rem 5%; margin-top: 2rem; border-top: 2px solid var(--accent-blue); text-align: center; }
+        .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 2rem; margin-bottom: 2rem; }
+        .footer-section h3 { color: var(--accent-blue); margin-bottom: 1rem; }
+        .social-links a { font-size: 1.5rem; margin: 0 10px; color: var(--text-gray); }
+        .social-links a:hover { color: var(--accent-blue); }
+        .donate-box { background-color: #1f2937; padding: 15px; border-radius: 8px; display: inline-block; margin-top: 15px; }
+        .donate-box span { color: #FFD700; font-weight: bold; }
+        @media (max-width: 768px) { header { flex-direction: column; gap: 15px; } nav ul { justify-content: center; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Smith<span>Flims</span></div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Chinese Drama</a></li>
+                <li><a href="#">TV Series</a></li>
+                <li><a href="#">Movies</a></li>
+                <li class="dropdown">
+                    <a href="#">Menu ▼</a>
+                    <div class="dropdown-content">
+                        <a href="#">Action</a>
+                        <a href="#">Romance</a>
+                        <a href="#">Horror</a>
+                        <a href="#">Indian</a>
+                        <a href="#">Cartoon</a>
+                        <a href="#">Sci-Fi</a>
+                        <a href="#">Drama</a>
+                        <a href="#">Comedy</a>
+                        <a href="#">Seasons</a>
+                        <a href="#">About Us</a>
+                        <a href="#">Terms & Conditions</a>
+                        <a href="#">Privacy Policy</a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="search-container">
+        <h2>Find Your Favorite Agasobanuye</h2>
+        <br>
+        <div class="search-box">
+            <input type="text" placeholder="Search for movies, series, or genres...">
+            <button><i class="fas fa-search"></i> Search</button>
+        </div>
+        <div class="vj-tags">
+            <span>VJ Rocky</span>
+            <span>Gaheza</span>
+            <span>Junior Giti</span>
+            <span>Sankara</span>
+            <span>B the Great</span>
+            <span>Master P</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- 1. Recently Added Movies -->
+        <h2 class="section-title">Recently Added Movies</h2>
+        <div class="poster-container">
+            <!-- Content cleared for backend integration -->
+        </div>
+
+        <!-- 2. Latest Movies -->
+        <h2 class="section-title">Latest Movies</h2>
+        <div class="poster-container">
+            <!-- Content cleared for backend integration -->
+        </div>
+
+        <!-- 3. Latest Series -->
+        <h2 class="section-title">Latest Series</h2>
+        <div class="poster-container">
+            <!-- Content cleared for backend integration -->
+        </div>
+
+        <!-- 4. Full Movies -->
+        <h2 class="section-title">Full Movies</h2>
+        <div class="poster-container">
+            <!-- Content cleared for backend integration -->
+        </div>
+
+        <!-- 5. TV Drama Series -->
+        <h2 class="section-title">TV Drama Series</h2>
+        <div class="poster-container">
+            <!-- Content cleared for backend integration -->
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-phone-alt"></i> Phone / WhatsApp: <br><a href="tel:+250788966169">+250 788 966 169</a></p>
+                <br>
+                <p><i class="fas fa-envelope"></i> Email: <br><a href="mailto:djsamsmithflims@gmail.com">djsamsmithflims@gmail.com</a></p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Follow Our Updates</h3>
+                <div class="social-links">
+                    <a href="https://whatsapp.com/channel/0029VbAj1ndA2pL8yrqvV23K" target="_blank" title="WhatsApp Channel"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://chat.whatsapp.com/LkMyLLhpkXf9S8U8CcRJp4" target="_blank" title="WhatsApp Group"><i class="fas fa-users"></i></a>
+                    <a href="https://www.instagram.com/sam_smith_cyber_shop?igsi=MWc5dGZ0dHYxM3I5cw==" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/share/1EtY2ZLcLs/" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+                </div>
+                
+                <div class="donate-box">
+                    <p><i class="fas fa-coffee"></i> Buy me a coffee</p>
+                    <p>Momo PAY: <span>766064</span></p>
+                </div>
+            </div>
+        </div>
+        <p style="color: var(--text-gray); font-size: 0.8rem;">&copy; 2026 Smith Flims. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
